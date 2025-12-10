@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Waste Supply Cloud</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Theme Colors -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ecoGreen: "#2ecc71",
+            deepBlue: "#1b3d5f",
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- NAVBAR -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6">
+    <h1 class="text-2xl font-bold text-deepBlue">Zero-Waste Supply Cloud</h1>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex space-x-6 text-gray-700">
+      <a href="#how" class="hover:text-ecoGreen">How It Works</a>
+      <a href="#features" class="hover:text-ecoGreen">Features</a>
+      <a href="#pricing" class="hover:text-ecoGreen">Pricing</a>
+    </nav>
+
+    <!-- Desktop Auth Buttons -->
+    <div class="hidden md:flex space-x-3">
+      <a href="/accounts/login/" class="px-4 py-2 border rounded-lg text-deepBlue hover:bg-gray-100">Login</a>
+      <a href="/accounts/register/" class="px-4 py-2 bg-ecoGreen text-white rounded-lg hover:bg-green-500">Sign Up</a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <div class="md:hidden">
+      <button id="menu-btn" class="focus:outline-none">
+        <svg class="w-8 h-8 text-deepBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+    <nav class="flex flex-col space-y-2 py-4 px-6">
+      <a href="#how" class="hover:text-ecoGreen">How It Works</a>
+      <a href="#features" class="hover:text-ecoGreen">Features</a>
+      <a href="#pricing" class="hover:text-ecoGreen">Pricing</a>
+      <a href="/accounts/login/" class="hover:text-ecoGreen">Login</a>
+      <a href="/accounts/register/" class="hover:text-ecoGreen">Sign Up</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="bg-white py-20">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center">
+    
+    <div class="flex-1 mb-12 md:mb-0 text-center md:text-left">
+      <h2 class="text-4xl md:text-5xl font-extrabold text-deepBlue leading-tight">
+        Transform Waste <br> Into Value
+      </h2>
+      <p class="mt-4 text-gray-600 text-lg">
+        Connect with recyclers, manufacturers, and innovators through a digital circular-economy marketplace.
+      </p>
+
+      <div class="mt-8 flex flex-col md:flex-row items-center md:space-x-4 space-y-4 md:space-y-0 justify-center md:justify-start">
+        <a href="/accounts/register/" 
+           class="px-6 py-3 bg-ecoGreen text-white rounded-lg font-semibold hover:bg-green-500">
+          Get Started
+        </a>
+
+
+      </div>
+    </div>
+
+    <div class="flex-1">
+      <img src="https://cdn.pixabay.com/photo/2016/11/22/19/26/recycle-1854250_1280.png"
+           alt="Circular Economy"
+           class="w-full max-w-md mx-auto">
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="py-20 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <h3 class="text-3xl font-bold text-deepBlue">How It Works</h3>
+    <p class="mt-2 text-gray-600 mb-12">A simple, efficient process for producers and buyers.</p>
+
+    <div class="grid md:grid-cols-3 gap-10">
+
+      <div class="p-6 bg-white rounded-xl shadow">
+        <img src="https://img.icons8.com/fluency/96/add-list.png" class="mx-auto mb-4" />
+        <h4 class="text-xl font-semibold mb-2">1. List Waste Materials</h4>
+        <p class="text-gray-600">Producers upload available waste streams with full details.</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-xl shadow">
+        <img src="https://img.icons8.com/fluency/96/search-database.png" class="mx-auto mb-4" />
+        <h4 class="text-xl font-semibold mb-2">2. Browse Marketplace</h4>
+        <p class="text-gray-600">Buyers filter by type, location, and quantity to find raw materials.</p>
+      </div>
+
+      <div class="p-6 bg-white rounded-xl shadow">
+        <img src="https://img.icons8.com/fluency/96/phone-message.png" class="mx-auto mb-4" />
+        <h4 class="text-xl font-semibold mb-2">3. Connect & Transact</h4>
+        <p class="text-gray-600">Communicate directly through the platform and arrange pickups.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-20">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <h3 class="text-3xl font-bold text-deepBlue">Platform Features</h3>
+    <p class="mt-2 text-gray-600 mb-12">Built to support a digital circular economy.</p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="p-6 bg-white shadow rounded-xl">
+        <h4 class="text-xl font-semibold mb-2 text-ecoGreen">Waste Listing Management</h4>
+        <p class="text-gray-600">Create, update, and manage your waste streams effortlessly.</p>
+      </div>
+
+      <div class="p-6 bg-white shadow rounded-xl">
+        <h4 class="text-xl font-semibold mb-2 text-ecoGreen">M-Pesa Subscriptions</h4>
+        <p class="text-gray-600">Secure paid access through Daraja API STK Push.</p>
+      </div>
+
+      <div class="p-6 bg-white shadow rounded-xl">
+        <h4 class="text-xl font-semibold mb-2 text-ecoGreen">Role-Based Dashboards</h4>
+        <p class="text-gray-600">Separate experiences for producers and buyers.</p>
+      </div>
+
+      <div class="p-6 bg-white shadow rounded-xl">
+        <h4 class="text-xl font-semibold mb-2 text-ecoGreen">Direct Inquiries</h4>
+        <p class="text-gray-600">Buyers can reach out instantly through the system.</p>
+      </div>
+
+      <div class="p-6 bg-white shadow rounded-xl">
+        <h4 class="text-xl font-semibold mb-2 text-ecoGreen">Secure User Accounts</h4>
+        <p class="text-gray-600">Full authentication and access control.</p>
+      </div>
+
+      <div class="p-6 bg-white shadow rounded-xl">
+        <h4 class="text-xl font-semibold mb-2 text-ecoGreen">Mobile-First Design</h4>
+        <p class="text-gray-600">Fully responsive and optimized for all devices.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-20 bg-gray-100">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+
+    <h3 class="text-3xl font-bold text-deepBlue">Pricing</h3>
+    <p class="mt-2 text-gray-600">Simple, affordable access for businesses.</p>
+
+    <div class="grid md:grid-cols-2 gap-10 mt-12">
+
+      <div class="p-8 bg-white rounded-xl shadow-xl">
+        <h4 class="text-xl font-bold">Monthly Plan</h4>
+        <p class="text-ecoGreen text-4xl font-extrabold mt-4">KES 500</p>
+        <p class="text-gray-600 mt-2">Perfect for small businesses testing the platform.</p>
+        <a href="/payments/subscribe/monthly/" 
+           class="inline-block mt-6 px-6 py-3 bg-ecoGreen text-white rounded-lg hover:bg-green-500">
+          Pay With M-Pesa
+        </a>
+      </div>
+
+      <div class="p-8 bg-white rounded-xl shadow-xl">
+        <h4 class="text-xl font-bold">Annual Plan</h4>
+        <p class="text-ecoGreen text-4xl font-extrabold mt-4">KES 5000</p>
+        <p class="text-gray-600 mt-2">Get 2 months free — ideal for committed businesses.</p>
+        <a href="/payments/subscribe/annual/" 
+           class="inline-block mt-6 px-6 py-3 bg-ecoGreen text-white rounded-lg hover:bg-green-500">
+          Pay With M-Pesa
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="py-20 text-center">
+  <h2 class="text-4xl font-bold text-deepBlue">Join the Circular Economy Today</h2>
+  <p class="text-gray-600 mt-3 mb-6">Start listing or sourcing materials through Zero-Waste Supply Cloud.</p>
+
+  <a href="/accounts/register/" 
+     class="px-8 py-4 bg-ecoGreen text-white rounded-lg text-lg font-semibold hover:bg-green-500">
+    Get Started
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-deepBlue text-white py-10">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <p class="mb-4">Zero-Waste Supply Cloud © 2025</p>
+    <div class="space-x-6 text-gray-300">
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Terms</a>
+      <a href="#" class="hover:text-white">Privacy</a>
+      <a href="#" class="hover:text-white">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Menu Script -->
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+
+</body>
+</html>

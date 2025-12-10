@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Overlay style (hidden by default) */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        #overlay span {
+            color: white;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <div class="card mx-auto" style="max-width: 400px;">
+        <div class="card-body">
+            <h3 class="card-title text-center mb-4">Subscribe</h3>
+            <p class="text-center">Subscription Fee: <strong>KES {{ fee }}</strong></p>
+
+            <form id="subscribeForm">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="text" class="form-control" id="phone" name="phone" placeholder="2547XXXXXXXX" required>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">Pay Now</button>
+            </form>
+
+            <div id="message" class="mt-3 text-center"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div id="overlay"><span>Processing payment... Please wait</span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('subscribeForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const phoneInput = document.getElementById('phone');
+    const phone = phoneInput.value.trim();
+    const messageDiv = document.getElementById('message');
+
+    if(!phone){
+        messageDiv.innerHTML = '<span class="text-danger">Enter a valid phone number</span>';
+        return;
+    }
+
+    // Show overlay
+    document.getElementById('overlay').style.display = 'flex';
+    messageDiv.innerHTML = '';
+
+    try {
+        const response = await fetch("{% url 'subscriptions:subscribe' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ phone })
+        });
+
+        const data = await response.json();
+
+        // Hide overlay
+        document.getElementById('overlay').style.display = 'none';
+
+        if(data.success){
+            messageDiv.innerHTML = '<span class="text-success">Payment request sent! Check your phone.</span>';
+        } else {
+            messageDiv.innerHTML = `<span class="text-danger">${data.error || 'Payment failed'}</span>`;
+        }
+
+    } catch (err){
+        console.error(err);
+        document.getElementById('overlay').style.display = 'none';
+        messageDiv.innerHTML = '<span class="text-danger">An error occurred. Try again.</span>';
+    }
+});
+</script>
+
+</body>
+</html>

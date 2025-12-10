@@ -1,0 +1,17 @@
+<!-- accounts/templates/accounts/register_success.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Created</title>
+    <script>
+        window.onload = function() {
+            if (confirm("Account created successfully! Click OK to go to login page.")) {
+                window.location.href = "{% url 'login' %}";
+            }
+        }
+    </script>
+</head>
+<body>
+</body>
+</html>

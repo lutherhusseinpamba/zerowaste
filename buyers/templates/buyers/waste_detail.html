@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{{ listing.title }}</title>
+</head>
+<body class="bg-gray-100">
+    {% extends "base.html" %}
+    {% block content %}
+
+<div class="max-w-4xl mx-auto mt-10 bg-white p-6 shadow rounded-xl">
+
+    <img src="{{ listing.image.url }}" class="w-full h-72 object-cover rounded">
+
+    <h1 class="text-3xl font-bold mt-4">{{ listing.title }}</h1>
+
+    <p class="text-gray-700 mt-3">{{ listing.description }}</p>
+
+    <div class="mt-4 text-gray-700 text-lg">
+        <p><strong>Waste Type:</strong> {{ listing.get_waste_type_display }}</p>
+        <p><strong>Quantity:</strong> {{ listing.quantity }}</p>
+        <p><strong>Location:</strong> {{ listing.location }}</p>
+        <p><strong>Produced On:</strong> {{ listing.created_at }}</p>
+    </div>
+
+    <!-- Contact Producer -->
+    <a href="mailto:{{ listing.owner.email }}"
+       class="block mt-6 bg-green-700 p-3 text-center text-white rounded hover:bg-green-800">
+        Contact Producer
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<nav class="bg-green-600 text-white px-6 py-4" x-data="{ open: false, userMenu: false }">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <!-- Logo -->
+        <div class="text-2xl font-bold">
+            <a href="{% url 'home' %}">Zero-Waste</a>
+        </div>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex space-x-6 items-center">
+            <a href="" class="hover:text-gray-200">Waste Explorer</a>
+            <a href="" class="hover:text-gray-200">My Listings</a>
+            <a href="" class="hover:text-gray-200">Subscriptions</a>
+
+            <!-- User dropdown -->
+            <div class="relative" @mouseenter="userMenu = true" @mouseleave="userMenu = false">
+                <button class="flex items-center focus:outline-none">
+                    <img src="" 
+                         alt="{{ user.username }}" 
+                         class="w-10 h-10 rounded-full border-2 border-white">
+                </button>
+                <div x-show="userMenu" x-transition 
+                     class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-lg py-2 z-50">
+                    <!-- <a href="" class="block px-4 py-2 hover:bg-gray-100">Profile</a> -->
+                    <a href="" class="block px-4 py-2 hover:bg-gray-100">Inbox</a>
+                    <a href="" class="block px-4 py-2 hover:bg-gray-100">Chats</a>
+                    <form method="post" action="">
+                        {% csrf_token %}
+                        <button type="submit" class="w-full text-left px-4 py-2 hover:bg-gray-100">Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <div class="md:hidden flex items-center">
+            <button @click="open = !open" class="focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div x-show="open" x-transition class="md:hidden mt-2 bg-green-500 text-white px-4 py-4 space-y-2">
+        <a href="" class="block">Waste Explorer</a>
+        <a href="" class="block">My Listings</a>
+        <a href="" class="block">Subscriptions</a>
+        <a href="" class="block">Profile</a>
+        <a href="" class="block">Inbox</a>
+        <a href="" class="block">Chats</a>
+        <form method="post" action="">
+            {% csrf_token %}
+            <button type="submit" class="w-full text-left">Logout</button>
+        </form>
+    </div>
+</nav>

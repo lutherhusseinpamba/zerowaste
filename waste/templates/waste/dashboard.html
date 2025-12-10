@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto py-10">
+    <h2 class="text-3xl font-bold mb-6">Your Waste Listings</h2>
+
+    <a href="/waste/create/" class="px-4 py-2 bg-green-600 text-white rounded">Add New Listing</a>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for item in listings %}
+        <div class="border p-4 rounded shadow">
+            <h3 class="text-xl font-semibold">{{ item.title }}</h3>
+            <p class="text-gray-700">{{ item.category|title }}</p>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Location: {{ item.location }}</p>
+            <p class="font-bold text-green-700">KES {{ item.price }}</p>
+
+            <div class="mt-4 flex gap-3">
+                <a href="/waste/edit/{{ item.id }}/" class="text-blue-600">Edit</a>
+                <a href="/waste/delete/{{ item.id }}/" class="text-red-600">Delete</a>
+            </div>
+        </div>
+        {% empty %}
+        <p>You have no listings yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

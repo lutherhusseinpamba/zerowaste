@@ -1,0 +1,27 @@
+#Python
+__pycache_/
+*.pyc
+*.pyo
+*.pyd
+*postgre
+
+#Django
+*.log
+staticfiles/
+media/
+
+# Environment
+.env
+*.env
+venv/
+venv*/
+env/
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+#OS
+.DS_Store
+
